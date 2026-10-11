@@ -1,0 +1,29 @@
+@model Friend
+<h1>Edit @Model.Name</h1>
+<p class="lead">Facts are one per line, like <code>From: Australia</code>. Favorite things are one per line.</p>
+<form class="block" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="Id" value="@Model.Id" />
+    <div class="grid">
+        <label>Name<input name="Name" value="@Model.Name" required /></label>
+        <label>Short name<input name="ShortName" value="@Model.ShortName" /></label>
+        <label>Slug<input name="Slug" value="@Model.Slug" required /></label>
+        <label>Order<input name="SortOrder" type="number" value="@Model.SortOrder" /></label>
+    </div>
+    <label>Shown
+        <select name="IsActive">
+            <option value="true" selected="@(Model.IsActive ? "selected" : null)">Yes</option>
+            <option value="false" selected="@(!Model.IsActive ? "selected" : null)">No</option>
+        </select>
+    </label>
+    <label>Picture path<input name="Image" value="@Model.Image" /></label>
+    <label>Tagline<input name="Tagline" value="@Model.Tagline" /></label>
+    <label>Greeting<input name="Greeting" value="@Model.Greeting" /></label>
+    <label>Headline<input name="Headline" value="@Model.Headline" /></label>
+    <label>Intro<textarea name="Intro">@Model.Intro</textarea></label>
+    <label>Story<textarea name="Story">@Model.Story</textarea></label>
+    <label>Facts<textarea name="FactsText">@Model.FactsText</textarea></label>
+    <label>Loves<textarea name="LovesText">@Model.LovesText</textarea></label>
+    <label>Did you know<textarea name="DidYouKnow">@Model.DidYouKnow</textarea></label>
+    <button class="save" type="submit">Save friend</button>
+</form>

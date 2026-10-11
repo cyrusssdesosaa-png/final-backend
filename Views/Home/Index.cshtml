@@ -1,0 +1,37 @@
+<h1>Site editor</h1>
+<p class="lead">Each group below is one part of the public site. A save shows up on the public site.</p>
+
+<section class="group">
+    <h2>Places</h2>
+    <div class="cards">
+        <a asp-controller="Locations" asp-action="Index"><strong>@ViewData["Locations"]</strong>Locations, hours, and map pins</a>
+        <a asp-controller="Photos" asp-action="Index"><strong>Photos</strong>Location, arcade, and party pictures</a>
+    </div>
+</section>
+
+<section class="group">
+    <h2>Prices</h2>
+    <div class="cards">
+        <a asp-controller="Prices" asp-action="Index"><strong>@ViewData["Prices"]</strong>Admission and specials</a>
+        <a asp-controller="Parties" asp-action="Index"><strong>@ViewData["Parties"]</strong>Weekday and weekend parties, plus passes</a>
+    </div>
+</section>
+
+<section class="group">
+    <h2>Home page</h2>
+    <div class="cards">
+        <a asp-controller="Friends" asp-action="Index"><strong>@ViewData["Friends"]</strong>Super Friends</a>
+        <a asp-controller="Notes" asp-action="Index"><strong>@ViewData["Notes"]</strong>Family notes</a>
+        <a asp-controller="Questions" asp-action="Index"><strong>Questions</strong>Good to know</a>
+        <a asp-controller="Words" asp-action="Index"><strong>Words</strong>Headings, ribbon, Spotify, follow links</a>
+        <a asp-controller="Videos" asp-action="Index"><strong>@ViewData["Videos"]</strong>Instagram, TikTok, YouTube, Facebook</a>
+        <a asp-controller="Subscribers" asp-action="Index"><strong>@ViewData["Subscribers"]</strong>Mailing list</a>
+    </div>
+</section>
+
+<section class="group">
+    <h2>Staff</h2>
+    <div class="cards">
+        <a asp-controller="Staff" asp-action="Index"><strong>Logins</strong>Who can open this admin</a>
+    </div>
+</section>

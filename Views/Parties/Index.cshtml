@@ -1,0 +1,137 @@
+@model List<PartyPackage>
+@{
+    var locations = ViewData["Locations"] as List<Location> ?? new List<Location>();
+    var current = ViewData["Current"] as Location;
+    var weekdays = Model.Where(p => p.PackageCategory == "Weekdays").OrderBy(p => p.PackagePrice).ToList();
+    var weekends = Model.Where(p => p.PackageCategory == "Weekend").ToList();
+    var used = new HashSet<int>();
+    var pairs = new List<(PartyPackage Day, PartyPackage? End)>();
+    foreach (var day in weekdays)
+    {
+        var end = weekends.FirstOrDefault(w => !used.Contains(w.Id) && string.Equals(w.PackageName, day.PackageName, StringComparison.OrdinalIgnoreCase));
+        if (end != null) used.Add(end.Id);
+        pairs.Add((day, end));
+    }
+    var visit = Model.FirstOrDefault(p => p.PackageCategory == "MembershipVP");
+    var yearly = Model.FirstOrDefault(p => p.PackageCategory == "MembershipYP");
+    var visitLines = Model.Where(p => p.PackageCategory == "MembershipVP1").OrderBy(p => p.Id).ToList();
+    var yearLines = Model.Where(p => p.PackageCategory == "MembershipYP1").OrderBy(p => p.Id).ToList();
+    var included = Model.Where(p => p.PackageCategory == "Inclusion").OrderBy(p => p.Id).ToList();
+    var n = 0;
+    var i = 0;
+}
+<h1>Parties and passes</h1>
+<p class="lead">Each birthday package is one row. The weekday price and the weekend price sit beside the name. Passes and included lines stay short.</p>
+<div class="switch">
+    @foreach (var loc in locations)
+    {
+        <a class="@(current?.Id == loc.Id ? "on" : "")" asp-route-locationId="@loc.Id">@loc.Name</a>
+    }
+</div>
+@if (current != null)
+{
+    <form method="post" asp-action="Save">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="locationId" value="@current.Id" />
+
+        <section class="group">
+            <h2>Birthday parties</h2>
+            @foreach (var pair in pairs)
+            {
+                <div class="row">
+                    <input type="hidden" name="parties[@i].WeekdayId" value="@pair.Day.Id" />
+                    <input type="hidden" name="parties[@i].WeekendId" value="@(pair.End?.Id ?? 0)" />
+                    <input type="hidden" name="parties[@i].WeekdayImage" value="@pair.Day.PackageImage" />
+                    <input type="hidden" name="parties[@i].WeekendImage" value="@pair.End?.PackageImage" />
+                    <div class="trio">
+                        <label>Package<input name="parties[@i].Name" value="@pair.Day.PackageName" /></label>
+                        <label>Weekday<input name="parties[@i].WeekdayPrice" value="@pair.Day.PackagePrice" /></label>
+                        <label>Weekend<input name="parties[@i].WeekendPrice" value="@(pair.End?.PackagePrice ?? pair.Day.PackagePrice)" /></label>
+                    </div>
+                    <label>Details<input name="parties[@i].Details" value="@pair.Day.PackageDescription" /></label>
+                </div>
+                i++;
+            }
+        </section>
+
+        <section class="group">
+            <h2>Included with every party</h2>
+            @foreach (var row in included)
+            {
+                <div class="row slim">
+                    <input type="hidden" name="rows[@n].Id" value="@row.Id" />
+                    <input type="hidden" name="rows[@n].PackageCategory" value="@row.PackageCategory" />
+                    <input type="hidden" name="rows[@n].PackageImage" value="@row.PackageImage" />
+                    <input type="hidden" name="rows[@n].PackageName" value="@row.PackageName" />
+                    <input type="hidden" name="rows[@n].PackagePrice" value="@row.PackagePrice" />
+                    <input name="rows[@n].PackageDescription" value="@row.PackageDescription" />
+                </div>
+                n++;
+            }
+        </section>
+
+        @if (visit != null)
+        {
+            <section class="group">
+                <h2>10 visit pass</h2>
+                <div class="row">
+                    <input type="hidden" name="rows[@n].Id" value="@visit.Id" />
+                    <input type="hidden" name="rows[@n].PackageCategory" value="@visit.PackageCategory" />
+                    <input type="hidden" name="rows[@n].PackageImage" value="@visit.PackageImage" />
+                    <div class="rate">
+                        <label>Name<input name="rows[@n].PackageName" value="@visit.PackageName" /></label>
+                        <label>Price<input name="rows[@n].PackagePrice" value="@visit.PackagePrice" /></label>
+                    </div>
+                    <label>Details<input name="rows[@n].PackageDescription" value="@visit.PackageDescription" /></label>
+                </div>
+                n++;
+                <p class="sub">Included</p>
+                @foreach (var row in visitLines)
+                {
+                    <div class="row slim">
+                        <input type="hidden" name="rows[@n].Id" value="@row.Id" />
+                        <input type="hidden" name="rows[@n].PackageCategory" value="@row.PackageCategory" />
+                        <input type="hidden" name="rows[@n].PackageImage" value="@row.PackageImage" />
+                        <input type="hidden" name="rows[@n].PackageName" value="@row.PackageName" />
+                        <input type="hidden" name="rows[@n].PackagePrice" value="@row.PackagePrice" />
+                        <input name="rows[@n].PackageDescription" value="@row.PackageDescription" />
+                    </div>
+                    n++;
+                }
+            </section>
+        }
+
+        @if (yearly != null)
+        {
+            <section class="group">
+                <h2>Annual membership</h2>
+                <div class="row">
+                    <input type="hidden" name="rows[@n].Id" value="@yearly.Id" />
+                    <input type="hidden" name="rows[@n].PackageCategory" value="@yearly.PackageCategory" />
+                    <input type="hidden" name="rows[@n].PackageImage" value="@yearly.PackageImage" />
+                    <div class="rate">
+                        <label>Name<input name="rows[@n].PackageName" value="@yearly.PackageName" /></label>
+                        <label>Price<input name="rows[@n].PackagePrice" value="@yearly.PackagePrice" /></label>
+                    </div>
+                    <label>Details<input name="rows[@n].PackageDescription" value="@yearly.PackageDescription" /></label>
+                </div>
+                n++;
+                <p class="sub">Included</p>
+                @foreach (var row in yearLines)
+                {
+                    <div class="row slim">
+                        <input type="hidden" name="rows[@n].Id" value="@row.Id" />
+                        <input type="hidden" name="rows[@n].PackageCategory" value="@row.PackageCategory" />
+                        <input type="hidden" name="rows[@n].PackageImage" value="@row.PackageImage" />
+                        <input type="hidden" name="rows[@n].PackageName" value="@row.PackageName" />
+                        <input type="hidden" name="rows[@n].PackagePrice" value="@row.PackagePrice" />
+                        <input name="rows[@n].PackageDescription" value="@row.PackageDescription" />
+                    </div>
+                    n++;
+                }
+            </section>
+        }
+
+        <button class="save" type="submit">Save packages</button>
+    </form>
+}

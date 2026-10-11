@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wally admin</title>
+    <link rel="icon" type="image/png" href="~/favicon.png" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="shell">
+            <aside>
+                <a class="brand" asp-controller="Home" asp-action="Index"><img src="~/favicon.png" alt="" />Wally admin</a>
+                <p class="side-label">Places</p>
+                <a asp-controller="Locations" asp-action="Index">Locations</a>
+                <a asp-controller="Photos" asp-action="Index">Photos</a>
+                <p class="side-label">Prices</p>
+                <a asp-controller="Prices" asp-action="Index">Admission and specials</a>
+                <a asp-controller="Parties" asp-action="Index">Parties and passes</a>
+                <p class="side-label">Home page</p>
+                <a asp-controller="Friends" asp-action="Index">Friends</a>
+                <a asp-controller="Notes" asp-action="Index">Family notes</a>
+                <a asp-controller="Questions" asp-action="Index">Questions</a>
+                <a asp-controller="Words" asp-action="Index">Words and links</a>
+                <a asp-controller="Videos" asp-action="Index">Videos</a>
+                <a asp-controller="Subscribers" asp-action="Index">Mailing list</a>
+                <p class="side-label">Staff</p>
+                <a asp-controller="Staff" asp-action="Index">Logins</a>
+                <form method="post" action="/account/logout">
+                    @Html.AntiForgeryToken()
+                    <button type="submit">Log out</button>
+                </form>
+            </aside>
+            <main>
+                @if (TempData["Saved"] is string saved)
+                {
+                    <p class="saved">@saved</p>
+                }
+                @RenderBody()
+            </main>
+        </div>
+    }
+    else
+    {
+        <main class="solo">
+            @RenderBody()
+        </main>
+    }
+</body>
+</html>

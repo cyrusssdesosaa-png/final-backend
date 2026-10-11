@@ -1,0 +1,10 @@
+@model List<Location>
+<h1>Locations</h1>
+@foreach (var loc in Model)
+{
+    <article class="row">
+        <strong>@loc.Name</strong>
+        <p>@loc.Address<br />@loc.Phone · @(loc.IsActive ? "Shown on the site" : "Hidden")</p>
+        <a class="btn" asp-action="Edit" asp-route-id="@loc.Id">Edit</a>
+    </article>
+}

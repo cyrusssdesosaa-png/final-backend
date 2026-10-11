@@ -1,0 +1,38 @@
+@{
+    var folder = ViewData["Folder"] as string ?? "locations/henderson";
+    var files = ViewData["Files"] as List<string> ?? new List<string>();
+    var site = ViewData["PublicSite"] as string ?? "";
+    var folders = new[]
+    {
+        "locations/las-vegas",
+        "locations/henderson",
+        "locations/bullhead-city",
+        "theme/playground",
+        "theme/arcade",
+        "theme/parties"
+    };
+}
+<h1>Photos</h1>
+<p class="lead">Pictures are stored on the public site at @site. Check “Use as the location card” to replace the card on the map.</p>
+<div class="switch">
+    @foreach (var name in folders)
+    {
+        <a class="@(name == folder ? "on" : "")" asp-route-folder="@name">@name</a>
+    }
+</div>
+<form class="block" method="post" asp-action="Upload" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="folder" value="@folder" />
+    <label>Picture<input type="file" name="file" accept=".jpg,.jpeg,.png,.webp" required /></label>
+    @if (folder.StartsWith("locations/"))
+    {
+        <label><input type="checkbox" name="asCard" value="true" /> Use as the location card</label>
+    }
+    <button class="save" type="submit">Upload to the public site</button>
+</form>
+<div class="pics">
+    @foreach (var file in files)
+    {
+        <img src="@(site.TrimEnd('/'))@file" alt="" />
+    }
+</div>

@@ -1,0 +1,23 @@
+@model List<SiteSetting>
+<h1>Words and follow links</h1>
+<p class="lead">These are the headings on the home page and the Follow links in the footer. Keys that start with follow. are the web addresses.</p>
+<form method="post" asp-action="Save">
+    @Html.AntiForgeryToken()
+    @for (var i = 0; i < Model.Count; i++)
+    {
+        <div class="row">
+            <input type="hidden" name="rows[@i].Id" value="@Model[i].Id" />
+            <label>@Model[i].SettingKey
+                @if ((Model[i].SettingValue ?? "").Length > 80)
+                {
+                    <textarea name="rows[@i].SettingValue">@Model[i].SettingValue</textarea>
+                }
+                else
+                {
+                    <input name="rows[@i].SettingValue" value="@Model[i].SettingValue" />
+                }
+            </label>
+        </div>
+    }
+    <button class="save" type="submit">Save words</button>
+</form>

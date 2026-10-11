@@ -1,0 +1,61 @@
+@model List<GeneralAdmission>
+@{
+    var locations = ViewData["Locations"] as List<Location> ?? new List<Location>();
+    var current = ViewData["Current"] as Location;
+    var daily = Model.Where(g => g.GACategory == "Weekdays").OrderBy(g => g.GAPrice).ThenBy(g => g.GAName).ToList();
+    var specials = Model.Where(g => g.GACategory == "Special").OrderBy(g => g.GAName).ToList();
+    var n = 0;
+}
+<h1>Prices</h1>
+<p class="lead">Daily admission is one rate. Birthday weekday and weekend prices stay under Parties.</p>
+<div class="switch">
+    @foreach (var loc in locations)
+    {
+        <a class="@(current?.Id == loc.Id ? "on" : "")" asp-route-locationId="@loc.Id">@loc.Name</a>
+    }
+</div>
+@if (current != null)
+{
+    <form method="post" asp-action="Save">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="locationId" value="@current.Id" />
+
+        <section class="group">
+            <h2>Daily rates</h2>
+            @foreach (var row in daily)
+            {
+                <div class="row rate">
+                    <input type="hidden" name="rows[@n].Id" value="@row.Id" />
+                    <input type="hidden" name="rows[@n].GACategory" value="Weekdays" />
+                    <input type="hidden" name="rows[@n].GAInclusion" value="@row.GAInclusion" />
+                    <label>@row.GAName
+                        <input name="rows[@n].GAName" value="@row.GAName" />
+                    </label>
+                    <label>Price
+                        <input name="rows[@n].GAPrice" value="@row.GAPrice" />
+                    </label>
+                </div>
+                n++;
+            }
+        </section>
+
+        <section class="group">
+            <h2>Specials</h2>
+            @foreach (var row in specials)
+            {
+                <div class="row">
+                    <input type="hidden" name="rows[@n].Id" value="@row.Id" />
+                    <input type="hidden" name="rows[@n].GACategory" value="Special" />
+                    <div class="rate">
+                        <label>Name<input name="rows[@n].GAName" value="@row.GAName" /></label>
+                        <label>Price<input name="rows[@n].GAPrice" value="@row.GAPrice" /></label>
+                    </div>
+                    <label>Details<textarea name="rows[@n].GAInclusion">@row.GAInclusion</textarea></label>
+                </div>
+                n++;
+            }
+        </section>
+
+        <button class="save" type="submit">Save prices</button>
+    </form>
+}

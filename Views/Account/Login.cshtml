@@ -1,0 +1,18 @@
+@{
+    Layout = "_Layout";
+}
+<section class="login">
+    <img class="login-mark" src="~/favicon.png" alt="" />
+    <h1>Staff login</h1>
+    <p>This updates the public Wally Wombats site.</p>
+    @if (ViewData["Error"] is string error)
+    {
+        <p class="saved">@error</p>
+    }
+    <form method="post" action="/account/login">
+        @Html.AntiForgeryToken()
+        <label>Username<input name="userName" autocomplete="username" required /></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required /></label>
+        <button class="save" type="submit">Log in</button>
+    </form>
+</section>

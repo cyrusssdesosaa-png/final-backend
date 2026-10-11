@@ -1,0 +1,33 @@
+@model Location
+<h1>Edit @Model.Name</h1>
+<form class="block" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="Id" value="@Model.Id" />
+    <div class="grid">
+        <label>Name<input name="Name" value="@Model.Name" required /></label>
+        <label>Slug<input name="Slug" value="@Model.Slug" required /></label>
+        <label>Phone<input name="Phone" value="@Model.Phone" /></label>
+        <label>Email<input name="Email" value="@Model.Email" /></label>
+        <label>Weekday hours<input name="HoursMonFri" value="@Model.HoursMonFri" /></label>
+        <label>Weekend hours<input name="HoursSatSun" value="@Model.HoursSatSun" /></label>
+        <label>Sort order<input name="SortOrder" type="number" value="@Model.SortOrder" /></label>
+        <label>Map latitude<input name="Latitude" value="@Model.Latitude" /></label>
+        <label>Map longitude<input name="Longitude" value="@Model.Longitude" /></label>
+        <label>Shown
+            <select name="IsActive">
+                <option value="true" selected="@(Model.IsActive ? "selected" : null)">Yes</option>
+                <option value="false" selected="@(!Model.IsActive ? "selected" : null)">No</option>
+            </select>
+        </label>
+    </div>
+    <label>Address<textarea name="Address">@Model.Address</textarea></label>
+    <label>Tickets link<input name="TicketsUrl" value="@Model.TicketsUrl" /></label>
+    <label>Waiver link<input name="WaiverUrl" value="@Model.WaiverUrl" /></label>
+    <label>YouTube link<input name="YoutubeUrl" value="@Model.YoutubeUrl" /></label>
+    <label>Hero image path<input name="HeroImageUrl" value="@Model.HeroImageUrl" /></label>
+    <label>Map embed<input name="MapEmbedUrl" value="@Model.MapEmbedUrl" /></label>
+    <label>Promo headline<input name="PromoHeadline" value="@Model.PromoHeadline" /></label>
+    <label>Promo text<textarea name="PromoBody">@Model.PromoBody</textarea></label>
+    <input type="hidden" name="ShowPromo" value="@(Model.ShowPromo ? "true" : "false")" />
+    <button class="save" type="submit">Save location</button>
+</form>

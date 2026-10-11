@@ -1,0 +1,30 @@
+@model List<Testimonial>
+<h1>Family notes</h1>
+<p class="lead">The home page shows the three newest notes that have text.</p>
+<form method="post" asp-action="Save">
+    @Html.AntiForgeryToken()
+    @for (var i = 0; i < Model.Count; i++)
+    {
+        <div class="row">
+            <input type="hidden" name="rows[@i].Id" value="@Model[i].Id" />
+            <label>Name<input name="rows[@i].CommentBy" value="@Model[i].CommentBy" /></label>
+            <label>Note<textarea name="rows[@i].Comments">@Model[i].Comments</textarea></label>
+        </div>
+    }
+    <button class="save" type="submit">Save notes</button>
+</form>
+<form class="block" method="post" asp-action="Add">
+    @Html.AntiForgeryToken()
+    <h2>Add a note</h2>
+    <label>Name<input name="commentBy" required /></label>
+    <label>Note<textarea name="comments" required></textarea></label>
+    <button class="save" type="submit">Add</button>
+</form>
+@foreach (var note in Model)
+{
+    <form method="post" asp-action="Delete">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@note.Id" />
+        <button class="quiet" type="submit">Remove @note.CommentBy</button>
+    </form>
+}

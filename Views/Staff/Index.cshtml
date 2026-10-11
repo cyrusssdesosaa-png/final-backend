@@ -1,0 +1,32 @@
+@model List<Users>
+<h1>Staff</h1>
+@foreach (var user in Model)
+{
+    <article class="row">
+        <strong>@user.UserName</strong>
+        <p>@user.FirstName @user.LastName · @(user.IsActive ? "Active" : "Off")</p>
+        <form method="post" asp-action="Reset">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@user.Id" />
+            <label>New password<input name="password" type="password" required /></label>
+            <button type="submit">Update password</button>
+        </form>
+        <form method="post" asp-action="Active">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@user.Id" />
+            <input type="hidden" name="isActive" value="@(!user.IsActive ? "true" : "false")" />
+            <button class="quiet" type="submit">@(user.IsActive ? "Turn off" : "Turn on")</button>
+        </form>
+    </article>
+}
+<form class="block" method="post" asp-action="Add">
+    @Html.AntiForgeryToken()
+    <h2>Add staff</h2>
+    <div class="grid">
+        <label>First name<input name="firstName" /></label>
+        <label>Last name<input name="lastName" /></label>
+        <label>Username<input name="userName" required /></label>
+        <label>Password<input name="password" type="password" required /></label>
+    </div>
+    <button class="save" type="submit">Add</button>
+</form>

@@ -1,0 +1,11 @@
+@model List<Friend>
+<h1>Friends</h1>
+<p class="lead">These are the Super Friends on the home page and on each friend page.</p>
+@foreach (var pal in Model)
+{
+    <article class="row">
+        <strong>@pal.Name</strong>
+        <p>@pal.Tagline</p>
+        <a class="btn" asp-action="Edit" asp-route-id="@pal.Id">Edit</a>
+    </article>
+}

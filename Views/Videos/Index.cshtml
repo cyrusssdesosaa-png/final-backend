@@ -1,0 +1,55 @@
+@model List<SocialCard>
+@{
+    var platform = ViewData["Platform"] as string ?? "instagram";
+}
+<h1>Video cards</h1>
+<p class="lead">YouTube Shorts and YouTube Series fill in from the Wally channel on their own, about once an hour. These cards are only the backup. Instagram, TikTok, and Facebook stay as the cards you save here.</p>
+<div class="switch">
+    @foreach (var name in VideosController.Platforms)
+    {
+        <a class="@(name == platform ? "on" : "")" asp-route-platform="@name">@name</a>
+    }
+</div>
+<form method="post" asp-action="Save">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="platform" value="@platform" />
+    @for (var i = 0; i < Model.Count; i++)
+    {
+        <div class="row">
+            <input type="hidden" name="rows[@i].Id" value="@Model[i].Id" />
+            <label>Title<input name="rows[@i].Title" value="@Model[i].Title" /></label>
+            <label>Link<input name="rows[@i].Url" value="@Model[i].Url" /></label>
+            <label>Picture<input name="rows[@i].Thumbnail" value="@Model[i].Thumbnail" /></label>
+            <div class="grid">
+                <label>YouTube id<input name="rows[@i].YouTubeId" value="@Model[i].YouTubeId" /></label>
+                <label>Order<input name="rows[@i].SortOrder" value="@Model[i].SortOrder" /></label>
+            </div>
+            <label>Shown
+                <select name="rows[@i].IsActive">
+                    <option value="true" selected="@(Model[i].IsActive ? "selected" : null)">Yes</option>
+                    <option value="false" selected="@(!Model[i].IsActive ? "selected" : null)">No</option>
+                </select>
+            </label>
+        </div>
+    }
+    <button class="save" type="submit">Save cards</button>
+</form>
+<form class="block" method="post" asp-action="Add">
+    @Html.AntiForgeryToken()
+    <h2>Add a @platform card</h2>
+    <input type="hidden" name="platform" value="@platform" />
+    <label>Title<input name="title" required /></label>
+    <label>Link<input name="url" /></label>
+    <label>Picture<input name="thumbnail" /></label>
+    <label>YouTube id<input name="youTubeId" /></label>
+    <button class="save" type="submit">Add</button>
+</form>
+@foreach (var card in Model)
+{
+    <form method="post" asp-action="Delete">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@card.Id" />
+        <input type="hidden" name="platform" value="@platform" />
+        <button class="quiet" type="submit">Remove @card.Title</button>
+    </form>
+}
