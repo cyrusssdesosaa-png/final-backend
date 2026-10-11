@@ -34,6 +34,31 @@ builder.WebHost.ConfigureKestrel(options =>
 
 var app = builder.Build();
 
+try
+{
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<WWContext>();
+    if (!db.Users.Any())
+    {
+        var user = new Users
+        {
+            FirstName = "Wally",
+            LastName = "Admin",
+            UserName = "admin",
+            EmailAddress = "questions@wallywombats.com",
+            IsActive = true,
+            DateCreated = DateTime.UtcNow
+        };
+        user.Password = Passwords.Hash(user, "admin@123");
+        db.Users.Add(user);
+        db.SaveChanges();
+    }
+}
+catch (Exception ex)
+{
+    app.Logger.LogWarning(ex, "Admin could not prepare the staff login.");
+}
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");

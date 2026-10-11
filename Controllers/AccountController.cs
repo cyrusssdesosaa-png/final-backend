@@ -20,7 +20,17 @@ public class AccountController : Controller
     [HttpPost("/account/login")]
     public async Task<IActionResult> Login(string userName, string password)
     {
-        var user = _db.Users.FirstOrDefault(u => u.UserName == userName);
+        Users? user;
+        try
+        {
+            user = _db.Users.FirstOrDefault(u => u.UserName == userName);
+        }
+        catch (Exception)
+        {
+            ViewData["Error"] = "The admin cannot reach the database yet.";
+            return View();
+        }
+
         if (user == null || !user.IsActive || !Passwords.Check(user, password, _db))
         {
             ViewData["Error"] = "That username or password is not right.";
