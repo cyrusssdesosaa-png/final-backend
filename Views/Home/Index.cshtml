@@ -1,37 +1,90 @@
-<h1>Site editor</h1>
-<p class="lead">Each group below is one part of the public site. A save shows up on the public site.</p>
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<div class="page-head">
+    <div>
+        <span class="eyebrow">Wally Wombats CMS</span>
+        <h1>Site editor</h1>
+        <p class="lead">Pick any section below to update the live public website. Changes appear on wallywombats.com right after saving.</p>
+    </div>
+    <a class="btn btn-primary" asp-controller="Locations" asp-action="Index">Edit Locations &amp; Hours →</a>
+</div>
 
 <section class="group">
     <h2>Places</h2>
     <div class="cards">
-        <a asp-controller="Locations" asp-action="Index"><strong>@ViewData["Locations"]</strong>Locations, hours, and map pins</a>
-        <a asp-controller="Photos" asp-action="Index"><strong>Photos</strong>Location, arcade, and party pictures</a>
+        <a asp-controller="Locations" asp-action="Index">
+            <span class="card-badge">Locations</span>
+            <strong>@ViewData["Locations"]</strong>
+            <span class="card-desc">Addresses, opening hours, links, and map pins</span>
+        </a>
+        <a asp-controller="Photos" asp-action="Index">
+            <span class="card-badge">Media</span>
+            <strong>Photos</strong>
+            <span class="card-desc">Location, arcade, and birthday party pictures</span>
+        </a>
     </div>
 </section>
 
 <section class="group">
-    <h2>Prices</h2>
+    <h2>Prices &amp; Parties</h2>
     <div class="cards">
-        <a asp-controller="Prices" asp-action="Index"><strong>@ViewData["Prices"]</strong>Admission and specials</a>
-        <a asp-controller="Parties" asp-action="Index"><strong>@ViewData["Parties"]</strong>Weekday and weekend parties, plus passes</a>
+        <a asp-controller="Prices" asp-action="Index">
+            <span class="card-badge">Rates</span>
+            <strong>@ViewData["Prices"]</strong>
+            <span class="card-desc">General admission and weekday specials</span>
+        </a>
+        <a asp-controller="Parties" asp-action="Index">
+            <span class="card-badge">Packages</span>
+            <strong>@ViewData["Parties"]</strong>
+            <span class="card-desc">Weekday &amp; weekend party packages and passes</span>
+        </a>
     </div>
 </section>
 
 <section class="group">
-    <h2>Home page</h2>
+    <h2>Home Page &amp; Content</h2>
     <div class="cards">
-        <a asp-controller="Friends" asp-action="Index"><strong>@ViewData["Friends"]</strong>Super Friends</a>
-        <a asp-controller="Notes" asp-action="Index"><strong>@ViewData["Notes"]</strong>Family notes</a>
-        <a asp-controller="Questions" asp-action="Index"><strong>Questions</strong>Good to know</a>
-        <a asp-controller="Words" asp-action="Index"><strong>Words</strong>Headings, ribbon, Spotify, follow links</a>
-        <a asp-controller="Videos" asp-action="Index"><strong>@ViewData["Videos"]</strong>Instagram, TikTok, YouTube, Facebook</a>
-        <a asp-controller="Subscribers" asp-action="Index"><strong>@ViewData["Subscribers"]</strong>Mailing list</a>
+        <a asp-controller="Friends" asp-action="Index">
+            <span class="card-badge">Characters</span>
+            <strong>@ViewData["Friends"]</strong>
+            <span class="card-desc">Super Friends bios, facts, and stories</span>
+        </a>
+        <a asp-controller="Notes" asp-action="Index">
+            <span class="card-badge">Reviews</span>
+            <strong>@ViewData["Notes"]</strong>
+            <span class="card-desc">Family notes and parent testimonials</span>
+        </a>
+        <a asp-controller="Questions" asp-action="Index">
+            <span class="card-badge">FAQ</span>
+            <strong>Questions</strong>
+            <span class="card-desc">Good-to-know answers for visiting families</span>
+        </a>
+        <a asp-controller="Words" asp-action="Index">
+            <span class="card-badge">Copy</span>
+            <strong>Words</strong>
+            <span class="card-desc">Headings, ribbon, Spotify, and social links</span>
+        </a>
+        <a asp-controller="Videos" asp-action="Index">
+            <span class="card-badge">Social</span>
+            <strong>@ViewData["Videos"]</strong>
+            <span class="card-desc">Instagram, TikTok, YouTube, and Facebook cards</span>
+        </a>
+        <a asp-controller="Subscribers" asp-action="Index">
+            <span class="card-badge">Audience</span>
+            <strong>@ViewData["Subscribers"]</strong>
+            <span class="card-desc">Email newsletter and mailing list signups</span>
+        </a>
     </div>
 </section>
 
 <section class="group">
-    <h2>Staff</h2>
+    <h2>Staff &amp; Access</h2>
     <div class="cards">
-        <a asp-controller="Staff" asp-action="Index"><strong>Logins</strong>Who can open this admin</a>
+        <a asp-controller="Staff" asp-action="Index">
+            <span class="card-badge">Security</span>
+            <strong>Logins</strong>
+            <span class="card-desc">Manage who can sign in to this admin panel</span>
+        </a>
     </div>
 </section>

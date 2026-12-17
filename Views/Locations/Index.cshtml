@@ -1,10 +1,54 @@
 @model List<Location>
-<h1>Locations</h1>
+@{
+    ViewData["Title"] = "Locations";
+}
+<div class="page-head">
+    <div>
+        <span class="eyebrow">Places</span>
+        <h1>Locations &amp; Opening Hours</h1>
+        <p class="lead">Manage addresses, phone numbers, booking links, and opening hours for each Wally Wombats playground.</p>
+    </div>
+</div>
+
+<div class="location-grid">
 @foreach (var loc in Model)
 {
-    <article class="row">
-        <strong>@loc.Name</strong>
-        <p>@loc.Address<br />@loc.Phone · @(loc.IsActive ? "Shown on the site" : "Hidden")</p>
-        <a class="btn" asp-action="Edit" asp-route-id="@loc.Id">Edit</a>
+    <article class="row location-card">
+        <div class="location-card-head">
+            <div>
+                <div class="location-title-row">
+                    <strong>@loc.Name</strong>
+                    <span class="pill @(loc.IsActive ? "pill-live" : "pill-muted")">@(loc.IsActive ? "Shown on site" : "Hidden")</span>
+                </div>
+                <p class="muted-meta"><code>/locations/@loc.Slug</code></p>
+            </div>
+            <div class="location-actions">
+                <a class="btn btn-ghost" href="https://wallywombats.com/locations/@loc.Slug" target="_blank" rel="noopener">View ↗</a>
+                <a class="btn btn-primary" asp-action="Edit" asp-route-id="@loc.Id">Edit</a>
+            </div>
+        </div>
+
+        <div class="location-details">
+            @if (!string.IsNullOrWhiteSpace(loc.Address))
+            {
+                <p class="loc-line"><span class="loc-k">Address</span><span>@loc.Address</span></p>
+            }
+            @if (!string.IsNullOrWhiteSpace(loc.Phone))
+            {
+                <p class="loc-line"><span class="loc-k">Phone</span><span>@loc.Phone</span></p>
+            }
+        </div>
+
+        <div class="hours-box">
+            <div class="hours-item">
+                <span class="hours-day">@loc.WeekdayHoursLabel</span>
+                <span class="hours-val">@(string.IsNullOrWhiteSpace(loc.HoursMonFri) ? "Not set" : loc.HoursMonFri)</span>
+            </div>
+            <div class="hours-item">
+                <span class="hours-day">@loc.WeekendHoursLabel</span>
+                <span class="hours-val">@(string.IsNullOrWhiteSpace(loc.HoursSatSun) ? "Not set" : loc.HoursSatSun)</span>
+            </div>
+        </div>
     </article>
 }
+</div>

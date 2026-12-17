@@ -1,33 +1,144 @@
 @model Location
-<h1>Edit @Model.Name</h1>
-<form class="block" method="post">
+@{
+    ViewData["Title"] = $"Edit {Model.Name}";
+    var wkPlaceholder = Model.UsesThuSunSplit ? "10:00 am - 7:00 pm" : "9:00 am - 9:00 pm";
+    var wePlaceholder = "10:00 am - 9:00 pm";
+}
+<div class="page-head">
+    <div>
+        <a class="back-link" asp-action="Index">← Back to Locations</a>
+        <h1>Edit @Model.Name</h1>
+        <p class="lead">Update location info, opening hours, booking links, and map coordinates. Saving updates wallywombats.com immediately.</p>
+    </div>
+</div>
+
+<form class="block form-sections" method="post">
     @Html.AntiForgeryToken()
     <input type="hidden" name="Id" value="@Model.Id" />
-    <div class="grid">
-        <label>Name<input name="Name" value="@Model.Name" required /></label>
-        <label>Slug<input name="Slug" value="@Model.Slug" required /></label>
-        <label>Phone<input name="Phone" value="@Model.Phone" /></label>
-        <label>Email<input name="Email" value="@Model.Email" /></label>
-        <label>Weekday hours<input name="HoursMonFri" value="@Model.HoursMonFri" /></label>
-        <label>Weekend hours<input name="HoursSatSun" value="@Model.HoursSatSun" /></label>
-        <label>Sort order<input name="SortOrder" type="number" value="@Model.SortOrder" /></label>
-        <label>Map latitude<input name="Latitude" value="@Model.Latitude" /></label>
-        <label>Map longitude<input name="Longitude" value="@Model.Longitude" /></label>
-        <label>Shown
-            <select name="IsActive">
-                <option value="true" selected="@(Model.IsActive ? "selected" : null)">Yes</option>
-                <option value="false" selected="@(!Model.IsActive ? "selected" : null)">No</option>
-            </select>
-        </label>
-    </div>
-    <label>Address<textarea name="Address">@Model.Address</textarea></label>
-    <label>Tickets link<input name="TicketsUrl" value="@Model.TicketsUrl" /></label>
-    <label>Waiver link<input name="WaiverUrl" value="@Model.WaiverUrl" /></label>
-    <label>YouTube link<input name="YoutubeUrl" value="@Model.YoutubeUrl" /></label>
-    <label>Hero image path<input name="HeroImageUrl" value="@Model.HeroImageUrl" /></label>
-    <label>Map embed<input name="MapEmbedUrl" value="@Model.MapEmbedUrl" /></label>
-    <label>Promo headline<input name="PromoHeadline" value="@Model.PromoHeadline" /></label>
-    <label>Promo text<textarea name="PromoBody">@Model.PromoBody</textarea></label>
     <input type="hidden" name="ShowPromo" value="@(Model.ShowPromo ? "true" : "false")" />
-    <button class="save" type="submit">Save location</button>
+
+    <section class="form-section">
+        <div class="section-head">
+            <h2>Opening Hours</h2>
+            <p class="help-text">
+                @if (Model.UsesThuSunSplit)
+                {
+                    <span>Bullhead City uses a <strong>Mon–Thu</strong> and <strong>Fri–Sun</strong> schedule on the public website.</span>
+                }
+                else
+                {
+                    <span>Displayed on the home page, location page, map pin, and contact page.</span>
+                }
+            </p>
+        </div>
+        <div class="grid">
+            <label>
+                <span>@Model.WeekdayHoursLabel hours</span>
+                <input name="HoursMonFri" value="@Model.HoursMonFri" placeholder="@wkPlaceholder" />
+                <span class="field-hint">Example: @wkPlaceholder</span>
+            </label>
+            <label>
+                <span>@Model.WeekendHoursLabel hours</span>
+                <input name="HoursSatSun" value="@Model.HoursSatSun" placeholder="@wePlaceholder" />
+                <span class="field-hint">Example: @wePlaceholder</span>
+            </label>
+        </div>
+    </section>
+
+    <section class="form-section">
+        <div class="section-head">
+            <h2>Basic Details</h2>
+        </div>
+        <div class="grid">
+            <label>
+                <span>Name</span>
+                <input name="Name" value="@Model.Name" required />
+            </label>
+            <label>
+                <span>URL Slug</span>
+                <input name="Slug" value="@Model.Slug" required />
+                <span class="field-hint">Used in /locations/slug — avoid changing unless needed.</span>
+            </label>
+            <label>
+                <span>Phone</span>
+                <input name="Phone" value="@Model.Phone" />
+            </label>
+            <label>
+                <span>Email</span>
+                <input name="Email" value="@Model.Email" />
+            </label>
+            <label>
+                <span>Shown on website</span>
+                <select name="IsActive">
+                    <option value="true" selected="@(Model.IsActive ? "selected" : null)">Yes — visible to visitors</option>
+                    <option value="false" selected="@(!Model.IsActive ? "selected" : null)">No — hidden</option>
+                </select>
+            </label>
+            <label>
+                <span>Sort order</span>
+                <input name="SortOrder" type="number" value="@Model.SortOrder" />
+            </label>
+        </div>
+        <label>
+            <span>Street address</span>
+            <textarea name="Address">@Model.Address</textarea>
+        </label>
+    </section>
+
+    <section class="form-section">
+        <div class="section-head">
+            <h2>Links &amp; Media</h2>
+        </div>
+        <div class="grid">
+            <label>
+                <span>Tickets / Booking link</span>
+                <input name="TicketsUrl" value="@Model.TicketsUrl" />
+            </label>
+            <label>
+                <span>Waiver link</span>
+                <input name="WaiverUrl" value="@Model.WaiverUrl" />
+            </label>
+            <label>
+                <span>YouTube link</span>
+                <input name="YoutubeUrl" value="@Model.YoutubeUrl" />
+            </label>
+            <label>
+                <span>Hero image path</span>
+                <input name="HeroImageUrl" value="@Model.HeroImageUrl" />
+            </label>
+        </div>
+    </section>
+
+    <section class="form-section">
+        <div class="section-head">
+            <h2>Map &amp; Location Promo</h2>
+        </div>
+        <div class="grid">
+            <label>
+                <span>Map latitude</span>
+                <input name="Latitude" value="@Model.Latitude" />
+            </label>
+            <label>
+                <span>Map longitude</span>
+                <input name="Longitude" value="@Model.Longitude" />
+            </label>
+        </div>
+        <label>
+            <span>Map embed URL</span>
+            <input name="MapEmbedUrl" value="@Model.MapEmbedUrl" />
+        </label>
+        <label>
+            <span>Promo headline</span>
+            <input name="PromoHeadline" value="@Model.PromoHeadline" />
+        </label>
+        <label>
+            <span>Promo text</span>
+            <textarea name="PromoBody">@Model.PromoBody</textarea>
+        </label>
+    </section>
+
+    <div class="form-actions">
+        <button class="save" type="submit">Save location</button>
+        <a class="btn btn-ghost" asp-action="Index">Cancel</a>
+    </div>
 </form>

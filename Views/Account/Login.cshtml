@@ -1,18 +1,38 @@
 @{
     Layout = "_Layout";
+    ViewData["Title"] = "Staff Login";
 }
-<section class="login">
-    <img class="login-mark" src="~/favicon.png" alt="" />
-    <h1>Staff login</h1>
-    <p>This updates the public Wally Wombats site.</p>
-    @if (ViewData["Error"] is string error)
-    {
-        <p class="saved">@error</p>
-    }
-    <form method="post" action="/account/login">
-        @Html.AntiForgeryToken()
-        <label>Username<input name="userName" autocomplete="username" required /></label>
-        <label>Password<input name="password" type="password" autocomplete="current-password" required /></label>
-        <button class="save" type="submit">Log in</button>
-    </form>
-</section>
+<div class="login-wrap">
+    <section class="login">
+        <div class="login-head">
+            <div class="login-badge">
+                <img class="login-mark" src="~/favicon.png" alt="Wally Wombats" />
+            </div>
+            <span class="login-kicker">Wally Wombats CMS</span>
+            <h1>Staff login</h1>
+            <p class="login-sub">Sign in to manage locations, opening hours, pricing, and content on <strong>wallywombats.com</strong>.</p>
+        </div>
+        @if (ViewData["Error"] is string error)
+        {
+            <div class="alert alert-error" role="alert">
+                <svg class="alert-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span>@error</span>
+            </div>
+        }
+        <form method="post" action="/account/login" class="login-form">
+            @Html.AntiForgeryToken()
+            <label>
+                <span>Username</span>
+                <input name="userName" autocomplete="username" placeholder="Enter your username" required autofocus />
+            </label>
+            <label>
+                <span>Password</span>
+                <input name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+            </label>
+            <button class="save login-submit" type="submit">Log in to Admin</button>
+        </form>
+        <div class="login-foot">
+            <a href="https://wallywombats.com" target="_blank" rel="noopener">← Back to wallywombats.com</a>
+        </div>
+    </section>
+</div>

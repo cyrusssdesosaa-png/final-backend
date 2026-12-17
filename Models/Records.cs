@@ -25,6 +25,10 @@ public class Location
     public bool ShowPromo { get; set; }
     public string? PromoHeadline { get; set; }
     public string? PromoBody { get; set; }
+
+    public bool UsesThuSunSplit => string.Equals(Slug, "bullhead-city", StringComparison.OrdinalIgnoreCase);
+    public string WeekdayHoursLabel => UsesThuSunSplit ? "Mon–Thu" : "Mon–Fri";
+    public string WeekendHoursLabel => UsesThuSunSplit ? "Fri–Sun" : "Sat–Sun";
 }
 
 public class GeneralAdmission
